@@ -1,0 +1,52 @@
+1.
+select 
+	ename 사원명,
+	sal 급여
+from emp
+where sal > 2000
+UNION
+select
+	dname 부서이름
+from dept;
+
+pgamin 에서 
+쿼리문을 작성중인데 
+emp 테이블에서 사원명과 급여
+dep 테이블에서 이름을 같이 조회하려고하는데
+
+UNION 을 쓰려면 같은 수의 컬럼을 가져야하는데 어떻게해야해 ?
+
+2. 
+JOIN
+
+3.
+그럼 emp 테이블의 급여 와 salgrade 테이블의 급여등급, 최소급여, 최대급여 가있는데
+ON 에 연결할조건은 급여와 최소급여를 연결하면 되는거야?
+ON e.sale = s.losal  이렇게 ?
+
+4.
+emp 테이블에서 각 부서별의 평균을 구하는 법을 
+where 에 어떻게 써야할지 모르겠어
+
+5.
+그럼 각부서의 평균급여보다 높은 사람을 뽑을때는 어떻게 써야해 ?
+
+6.
+select
+	e.ename 사원명,
+	d.dname 부서이름,
+	e.sal 급여,
+    AVG(sal) 평균급여
+from emp e
+JOIN dept d
+	ON e.deptno = d.deptno
+group by deptno
+WHERE e.sal > (
+    SELECT AVG(sal)
+    FROM emp
+    WHERE deptno = e.deptno
+	)
+order by d.dname, e.sal DESC;
+
+오류나는 이유는뭐야 ?
+평균도 같이 보여줘야해
